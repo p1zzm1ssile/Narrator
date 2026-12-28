@@ -12,7 +12,7 @@
   <Overview>Turns stories into audiobooks read by a cast of expressive voices. Upload a story and your own Ollama works out who says each line and how they feel. Chatterbox, running on your NVIDIA GPU inside this container, acts each line out in that character's voice, and can copy a voice from a short clip. Your Kokoro-FastAPI can be used for fast voices and as a fallback. Whisper listens back to every line and re-renders any that come out garbled. You get an M4B audiobook with chapters, or an MP3. Listen to every voice and pick your cast in the web UI. Needs the Nvidia Driver plugin. Free forever: no paid tiers, no Pro account, no subscriptions.</Overview>
   <Category>MediaApp:Books MediaServer:Books Tools:</Category>
   <WebUI>http://[IP]:[PORT:9895]/</WebUI>
-  <Icon>https://raw.githubusercontent.com/p1zzm1ssile/Narrator/main/src/web/icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/p1zzm1ssile/Narrator/refs/heads/main/src/web/icon.svg</Icon>
   <ExtraParams>--runtime=nvidia</ExtraParams>
   <Config Name="Web UI port" Target="9895" Default="9895" Mode="tcp" Description="Port for the Narrator web UI" Type="Port" Display="always" Required="true" Mask="false">9895</Config>
   <Config Name="Config" Target="/config" Default="/mnt/user/appdata/narrator" Mode="rw" Description="Settings, your voices, stories, finished audiobooks and the downloaded voice models (about 4 GB, downloaded the first time a voice is used)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/narrator</Config>
