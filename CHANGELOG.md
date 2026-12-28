@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- **Password fix.** If you use a web UI password, a specially made request could get past it. Update if you've set one, and don't open Narrator's port to the internet.
+- **The icon shows in Unraid.** The icon file was a picture of a missing image. It's now the real Narrator icon, at the same address.
+- Newer uvicorn and python-multipart (the web server and file uploads), and a fresh image with current system updates.
+
 ## 0.1.3
 
 - **The page updates with the container.** Browsers could keep showing the old page after an update, so new buttons were missing until a hard refresh. The page now always checks for a newer copy when it loads.
