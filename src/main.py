@@ -28,7 +28,7 @@ from core import checker, config, engines, jobs, story, tagger, voices
 from core import speakers as speakers_mod
 from utils.logger import log, setup
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
 
 WEB_DIR = Path(__file__).parent / "web"
 PASSWORD = os.environ.get("WEB_PASSWORD", "")
@@ -40,7 +40,10 @@ app = FastAPI(title="Narrator", version=__version__)
 @app.middleware("http")
 async def password_check(request: Request, call_next):
     """With WEB_PASSWORD set, every page and API call needs it (user name can be anything)."""
-    if PASSWORD and request.url.path != "/api/health":
+    # The path comes from the connection itself. request.url is rebuilt from the Host header,
+    # which the sender controls.
+    path = request.scope["path"]
+    if PASSWORD and path != "/api/health":
         header = request.headers.get("authorization", "")
         ok = False
         if header.lower().startswith("basic "):
@@ -54,7 +57,7 @@ async def password_check(request: Request, call_next):
         if not ok:
             return Response(status_code=401, headers={"WWW-Authenticate": 'Basic realm="Narrator"'})
     response = await call_next(request)
-    if not request.url.path.startswith("/api/"):
+    if not path.startswith("/api/"):
         # The page, script and styles are checked with the server on every load, so a
         # browser never keeps showing the old page after the container is updated.
         response.headers["Cache-Control"] = "no-cache"

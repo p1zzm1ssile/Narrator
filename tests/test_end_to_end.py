@@ -108,6 +108,17 @@ def test_page_is_never_stale_after_an_update(app):
     assert "no-cache" not in client.get("/api/voices").headers.get("cache-control", "")
 
 
+def test_password_cannot_be_skipped_with_the_host_header(app, monkeypatch):
+    client, _ = app
+    import main
+    monkeypatch.setattr(main, "PASSWORD", "secret")
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/api/voices", auth=("any", "secret")).status_code == 200
+    for host in ("narrator", "x/api/health?", "x/api/health#"):
+        for path in ("/", "/api/voices"):
+            assert client.get(path, headers={"Host": host}).status_code == 401, (host, path)
+
+
 def test_tagged_story_skips_llm_and_renders(app):
     client, calls = app
     tagged = EXAMPLE.parent / "the-lighthouse-tagged.txt"
